@@ -3,3 +3,5 @@ __pycache__/
 .env
 .venv/
 venv/
+.router_credentials
+.router_credentials

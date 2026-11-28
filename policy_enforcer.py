@@ -121,3 +121,58 @@ if check.ok:
 else:
     print(check.text)
     raise SystemExit("Could not verify the ACL.")
+from netmiko import ConnectHandler
+from datetime import datetime, timezone, timedelta
+
+# Cisco router SSH connection
+router = {
+    "device_type": "cisco_xe",
+    "host": "192.168.56.102",
+    "username": USERNAME,
+    "password": PASSWORD,
+    "port": 22,
+    "timeout": 20
+}
+
+# Attach ACL to the router interface using Python
+connection = ConnectHandler(**router)
+
+commands = [
+    "interface GigabitEthernet1",
+    "ip access-group BLOCK-SUSPICIOUS in"
+]
+
+connection.send_config_set(commands)
+
+# Verify interface attachment
+verification = connection.send_command(
+    "show ip interface GigabitEthernet1"
+)
+
+if "Inbound  access list is BLOCK-SUSPICIOUS" not in verification:
+    connection.disconnect()
+    raise SystemExit("ACL interface attachment could not be verified.")
+
+print("ACL successfully attached and verified.")
+
+connection.disconnect()
+
+# Record the action and expiry time
+expiry = datetime.now(timezone.utc) + timedelta(minutes=10)
+
+action = {
+    "timestamp": datetime.now(timezone.utc).isoformat(),
+    "source_ips": sorted(source_ips),
+    "action": "block",
+    "status": "applied",
+    "acl": ACL_NAME,
+    "interface": "GigabitEthernet1",
+    "direction": "in",
+    "expires_at": expiry.isoformat()
+}
+
+with open("output/network_actions.jsonl", "a") as file:
+    file.write(json.dumps(action) + "\n")
+
+print("Network action recorded.")
+print("ACL expiry:", expiry.isoformat())
