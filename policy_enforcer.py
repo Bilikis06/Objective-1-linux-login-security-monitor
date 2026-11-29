@@ -7,7 +7,7 @@ from pathlib import Path
 
 urllib3.disable_warnings()
 
-ROUTER = "192.168.56.102"
+ROUTER = "192.168.56.104"
 USERNAME = input("Router username: ")
 PASSWORD = getpass.getpass("Router password: ")
 
@@ -127,7 +127,7 @@ from datetime import datetime, timezone, timedelta
 # Cisco router SSH connection
 router = {
     "device_type": "cisco_xe",
-    "host": "192.168.56.102",
+    "host": "192.168.56.104",
     "username": USERNAME,
     "password": PASSWORD,
     "port": 22,

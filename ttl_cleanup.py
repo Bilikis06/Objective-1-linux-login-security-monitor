@@ -1,7 +1,7 @@
 import os
 router = {
     "device_type": "cisco_xe",
-    "host": "192.168.56.102",
+    "host": "192.168.56.104",
     "username": os.environ["ROUTER_USERNAME"],
     "password": os.environ["ROUTER_PASSWORD"],
     "port": 22,
