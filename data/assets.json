@@ -1,13 +1,20 @@
-
 {
     "server01": {
         "asset_id": "AST001",
         "asset_type": "Application Server",
+        "primary_address": "192.168.56.101",
+        "environment": "Development",
+        "owner": "IT Infrastructure Team",
+        "function": "Hosts application services",
         "criticality": "High"
     },
     "server02": {
         "asset_id": "AST002",
         "asset_type": "Database Server",
+        "primary_address": "192.168.56.103",
+        "environment": "Development",
+        "owner": "Database Administration Team",
+        "function": "Stores application data",
         "criticality": "High"
     }
 }

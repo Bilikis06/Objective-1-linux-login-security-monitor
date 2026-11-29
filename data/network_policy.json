@@ -1,0 +1,12 @@
+{
+    "blocking_enabled": true,
+    "minimum_failed_attempts": 3,
+    "allowed_ips": [
+        "192.168.56.101",
+        "192.168.56.103"
+    ],
+    "acl_name": "BLOCK-SUSPICIOUS",
+    "interface": "GigabitEthernet1",
+    "direction": "in",
+    "ttl_minutes": 10
+}
